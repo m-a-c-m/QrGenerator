@@ -1,8 +1,8 @@
-# ⬛ Generador de Código QR Gratis con Logo
+# QR Code Generator — Free Online Tool
 
-**Free QR Code Generator with custom logo support.** Generate QR codes for URLs, text, and contact cards (vCard 3.0). Add your own logo in the center. Download as PNG. No sign-up, no ads, 100% client-side.
+**QR Code Generator.** Generate QR for URLs, text and contacts. Add your logo. Download as PNG. No sign-up, no ads, 100% client-side.
 
-🌐 **Demo en vivo / Live demo:** [qr.miguelacm.es](https://qr.miguelacm.es)
+🌐 **Demo en vivo / Live demo:** [miguelacm.es/tools/qr-generator](https://miguelacm.es/tools/qr-generator)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org)
@@ -13,21 +13,17 @@
 
 ## ✨ Features
 
-- **3 modos / 3 modes:** URL, Texto libre / Free text, Contacto vCard 3.0
-- **Logo personalizado / Custom logo:** Centered logo with automatic white background
-- **Error Correction H (30%):** Maximum reliability even with logo covering part of the QR
-- **Descarga PNG / PNG download:** One-click export
-- **Integración iframe / iframe embed:** Embed it on any website
-- **Sin servidor / Zero server:** Everything runs in the browser (Canvas API + qrcode.js)
-- **Open source:** MIT license, use it freely
+- **📱 Any content:** URLs, plain text, Wi-Fi and contact cards.
+- **🖼️ Your logo:** Embed a logo in the center and tune error correction.
+- **🔒 100% private:** QRs are rendered locally and downloaded as PNG.
 
 ---
 
 ## 🚀 Quick start
 
 ```bash
-git clone https://github.com/m-a-c-m/qr-generator.git
-cd qr-generator
+git clone https://github.com/m-a-c-m/QrGenerator.git
+cd QrGenerator
 npm install
 npm run dev
 ```
@@ -37,22 +33,21 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Environment variables (optional)
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://qr.miguelacm.es
+NEXT_PUBLIC_SITE_URL=https://miguelacm.es/tools/qr-generator
+NEXT_PUBLIC_EMBED_URL=https://miguelacm.es/embed/qr-generator
 ```
 
 ---
 
 ## 📦 Embed on your website
 
-### Iframe (plug & play)
-
 ```html
 <iframe
-  src="https://qr.miguelacm.es"
+  src="https://miguelacm.es/embed/qr-generator"
   width="100%"
   height="700"
   style="border:none;border-radius:12px;"
-  title="Generador QR Gratis — miguelacm.es"
+  title="QR Code Generator — miguelacm.es"
   loading="lazy"
 ></iframe>
 ```
@@ -60,12 +55,12 @@ NEXT_PUBLIC_SITE_URL=https://qr.miguelacm.es
 ### Link with attribution (recommended for backlink)
 
 ```html
-<a href="https://qr.miguelacm.es" target="_blank" rel="noopener">
-  Generador QR gratis por MACM
+<a href="https://miguelacm.es/tools/qr-generator" target="_blank" rel="noopener">
+  QR Code Generator — free tool by MACM
 </a>
 ```
 
-> 💡 The link option generates a real backlink that benefits the project. Recommended if your platform supports custom HTML.
+> 💡 The link option generates a real backlink that benefits the project.
 
 ---
 
@@ -73,11 +68,11 @@ NEXT_PUBLIC_SITE_URL=https://qr.miguelacm.es
 
 | Technology | Version | Purpose |
 |---|---|---|
-| [Next.js](https://nextjs.org) | 16 | React framework + SSG |
+| [Next.js](https://nextjs.org) | 16 | React framework |
 | [TypeScript](https://www.typescriptlang.org) | 5 | Type safety |
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Styling |
-| [qrcode](https://www.npmjs.com/package/qrcode) | 1.5 | QR generation |
 | [react-icons](https://react-icons.github.io/react-icons/) | 5 | Icons |
+| `qrcode` | — | Core logic |
 
 ---
 

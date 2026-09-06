@@ -28,7 +28,7 @@ function buildVCard(contact: ContactData): string {
     .join("\n");
 }
 
-export default function QRGenerator() {
+export default function QRGenerator(_props: { locale?: string }) {
   const [tab, setTab] = useState<Tab>("url");
   const [urlValue, setUrlValue] = useState("");
   const [textValue, setTextValue] = useState("");
@@ -48,20 +48,14 @@ export default function QRGenerator() {
     if (tab === "url") {
       const val = urlValue.trim();
       if (!val) return "";
-      if (
-        val.startsWith("http://") ||
-        val.startsWith("https://") ||
-        val.startsWith("mailto:") ||
-        val.startsWith("tel:")
-      ) {
+      if (val.startsWith("http://") || val.startsWith("https://") || val.startsWith("mailto:") || val.startsWith("tel:")) {
         return val;
       }
       return `https://${val}`;
     }
     if (tab === "text") return textValue.trim();
     if (tab === "contact") {
-      if (!contact.name && !contact.phone && !contact.email && !contact.company)
-        return "";
+      if (!contact.name && !contact.phone && !contact.email && !contact.company) return "";
       return buildVCard(contact);
     }
     return "";
@@ -73,7 +67,9 @@ export default function QRGenerator() {
     const data = getQRData();
     if (!data) {
       const ctx = canvas.getContext("2d");
-      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
       return;
     }
 
@@ -86,12 +82,16 @@ export default function QRGenerator() {
         width: size,
         margin: 2,
         errorCorrectionLevel: "H",
-        color: { dark: "#0f0f0f", light: "#ffffff" },
+        color: {
+          dark: "#0f0f0f",
+          light: "#ffffff",
+        },
       });
 
       if (logo) {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
+
         const img = new Image();
         img.onload = () => {
           const logoSize = size * 0.25;
@@ -100,6 +100,7 @@ export default function QRGenerator() {
           const padding = 6;
           const radius = 8;
 
+          // White rounded background
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
           ctx.moveTo(logoX - padding + radius, logoY - padding);
@@ -119,7 +120,7 @@ export default function QRGenerator() {
         img.src = logo;
       }
     } catch {
-      /* ignore invalid data */
+      // ignore invalid data
     }
   }, [getQRData, logo]);
 
@@ -131,7 +132,9 @@ export default function QRGenerator() {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = (ev) => setLogo(ev.target?.result as string);
+    reader.onload = (ev) => {
+      setLogo(ev.target?.result as string);
+    };
     reader.readAsDataURL(file);
   };
 
@@ -288,7 +291,7 @@ export default function QRGenerator() {
               </label>
             )}
             <p className="mt-2 text-xs text-text-muted/50">
-              PNG, JPG, SVG · Logo centrado con fondo blanco automático
+              PNG, JPG, SVG · Máx 25% del QR para fiabilidad de escaneo
             </p>
           </div>
         </div>
@@ -303,9 +306,7 @@ export default function QRGenerator() {
                 <canvas ref={canvasRef} className="hidden" />
                 <div className="text-5xl opacity-20">⬛</div>
                 <p className="text-sm text-text-muted/60">
-                  Introduce datos para
-                  <br />
-                  generar el QR
+                  Introduce datos para<br />generar el QR
                 </p>
               </div>
             )}
@@ -323,7 +324,7 @@ export default function QRGenerator() {
             </button>
             <div className="grid grid-cols-2 gap-3">
               <a
-                href="https://github.com/m-a-c-m/qr-generator"
+                href="https://github.com/m-a-c-m"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl border border-border/30 px-4 py-2.5 text-sm text-text-muted transition-all hover:border-border/60 hover:text-white"
@@ -336,7 +337,7 @@ export default function QRGenerator() {
                 className="flex items-center justify-center gap-2 rounded-xl border border-border/30 px-4 py-2.5 text-sm text-text-muted transition-all hover:border-border/60 hover:text-white"
               >
                 <FiCode className="text-base" />
-                Integrar
+                Embeder
               </button>
             </div>
           </div>

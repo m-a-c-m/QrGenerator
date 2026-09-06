@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { FiX, FiCopy, FiCheck } from "react-icons/fi";
+import { SITE_URL } from "@/lib/seo";
 
 interface EmbedModalProps {
   open: boolean;
@@ -11,37 +12,27 @@ interface EmbedModalProps {
 export default function EmbedModal({ open, onClose }: EmbedModalProps) {
   const [copied, setCopied] = useState(false);
 
-  const siteUrl =
-    typeof window !== "undefined"
-      ? window.location.origin
-      : "https://qr.miguelacm.es";
-
-  const iframeSnippet = `<iframe
-  src="${siteUrl}"
+  const embedUrl = `${SITE_URL}/embed/qr-generator`;
+  const snippet = `<iframe
+  src="${embedUrl}"
   width="100%"
-  height="700"
+  height="600"
   style="border:none;border-radius:12px;"
-  title="Generador QR Gratis — miguelacm.es"
+  title="Generador QR — miguelacm.es"
   loading="lazy"
 ></iframe>`;
 
-  const linkSnippet = `<a href="${siteUrl}" target="_blank" rel="noopener">
-  Generador QR gratis por MACM
-</a>`;
-
-  const [activeTab, setActiveTab] = useState<"iframe" | "link">("iframe");
-
   const copy = async () => {
-    const text = activeTab === "iframe" ? iframeSnippet : linkSnippet;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(snippet);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      /* ignore */
+      // fallback
     }
   };
 
+  // Close on Escape
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
@@ -58,13 +49,17 @@ export default function EmbedModal({ open, onClose }: EmbedModalProps) {
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
+      {/* Backdrop */}
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+
+      {/* Modal */}
       <div
         className="glass relative z-10 w-full max-w-lg rounded-2xl border border-border/30 p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Header */}
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-white">Integrar en tu web</h3>
+          <h3 className="text-lg font-semibold text-white">Embeder en tu web</h3>
           <button
             onClick={onClose}
             className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-white/10 hover:text-white"
@@ -73,39 +68,14 @@ export default function EmbedModal({ open, onClose }: EmbedModalProps) {
           </button>
         </div>
 
-        {/* Tabs */}
-        <div className="mb-4 flex gap-1 rounded-xl bg-white/5 p-1">
-          <button
-            onClick={() => setActiveTab("iframe")}
-            className={`flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
-              activeTab === "iframe"
-                ? "bg-primary text-white"
-                : "text-text-muted hover:text-white"
-            }`}
-          >
-            Iframe
-          </button>
-          <button
-            onClick={() => setActiveTab("link")}
-            className={`flex-1 rounded-lg px-3 py-1.5 text-sm font-medium transition-all ${
-              activeTab === "link"
-                ? "bg-primary text-white"
-                : "text-text-muted hover:text-white"
-            }`}
-          >
-            Enlace (backlink)
-          </button>
-        </div>
+        <p className="mb-4 text-sm text-text-muted">
+          Copia el siguiente código HTML y pégalo en cualquier parte de tu web.
+        </p>
 
-        {activeTab === "link" && (
-          <p className="mb-3 rounded-lg bg-primary/10 px-3 py-2 text-xs text-primary/90">
-            💡 El enlace genera un backlink real que mejora el SEO del proyecto. Recomendado si puedes añadir HTML a tu web.
-          </p>
-        )}
-
+        {/* Code snippet */}
         <div className="relative rounded-xl bg-black/40 p-4">
-          <pre className="overflow-x-auto text-xs text-green-400 leading-relaxed whitespace-pre-wrap break-all">
-            {activeTab === "iframe" ? iframeSnippet : linkSnippet}
+          <pre className="overflow-x-auto text-xs text-green-400 leading-relaxed">
+            {snippet}
           </pre>
           <button
             onClick={copy}
@@ -130,9 +100,7 @@ export default function EmbedModal({ open, onClose }: EmbedModalProps) {
         </div>
 
         <p className="mt-3 text-xs text-text-muted/60">
-          {activeTab === "iframe"
-            ? "El iframe incluye el generador completo. El footer muestra los créditos de miguelacm.es."
-            : "El enlace te da atribución directa y genera un backlink dofollow al generador."}
+          El embed incluye créditos de miguelacm.es. Funciona en cualquier plataforma que soporte iframes.
         </p>
       </div>
     </div>
